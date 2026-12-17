@@ -1,7 +1,7 @@
 produtos = {
-    "Notebook": {"preco": 3500, "quantidade": 0},
-    "Mouse": {"preco": 80, "quantidade": 2},
-    "Teclado": {"preco": 150, "quantidade": 1}
+    "Notebook": {"preco": 3500, "quantidade": 10},
+    "Mouse": {"preco": 80, "quantidade": 50},
+    "Teclado": {"preco": 150, "quantidade": 20}
 }
 
 soma = 0
@@ -30,6 +30,8 @@ for nome, info in produtos.items():
             total = quantidade * info["preco"]
             print(f"{nome}: R$ {total}")
 
+            info["quantidade"] -= quantidade
+
             soma += total
             contador += 1
 
@@ -46,4 +48,6 @@ if contador > 0:
 
 else: 
     print("Nenhuma compra foi válida.")
+
+print(produtos)
 
